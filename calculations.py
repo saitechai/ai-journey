@@ -33,4 +33,8 @@ def find_category_totals(expenses):
         else:
             category_total[expense.category] = expense.price
     return category_total
+def find_expense(expenses, query):
+    return [expense for expense in expenses if query.lower() in expense.category.lower() or query.lower() in expense.note.lower()]
+    
+
             

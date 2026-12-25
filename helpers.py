@@ -83,8 +83,8 @@ def save_contacts(filename, contacts):
 def seach_contact(contacts, search):
     return [contact for contact in contacts if search in contact.name.lower() or search in contact.phno]
     
-
-
+def find_expense(expenses, query):
+    return [expense for expense in expenses if query.lower() in expense.category.lower() or query.lower() in expense.note.lower()]
     
 
 

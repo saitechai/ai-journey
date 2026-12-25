@@ -3,7 +3,7 @@ from models import Expense
 from rich import print
 from rich.table import Table
 from pathlib import Path
-from helpers import get_number_in_range, get_amount, get_category, load_expenses,save_expenses
+from helpers import get_number_in_range, get_amount, get_category, load_expenses,save_expenses, find_expense
 from calculations import sum_of_expenses, avg_of_expenses, find_biggest_expense, find_category_totals
 data_file = Path(__file__).parent / "expenses.json"
 expenses = load_expenses(data_file)
@@ -18,9 +18,10 @@ while True:
         3. Summary
         4. By category
         5. Delete an expense
-        6. Quit
+        6. Search expenses
+        7. Quit
         """)
-    user_choice = get_number_in_range("Choose an option: ", 1, 6)
+    user_choice = get_number_in_range("Choose an option: ", 1, 7)
         
     if user_choice == 1:
         selected_category = get_category(categories)
@@ -76,5 +77,19 @@ while True:
         else:
              print("No expenses yet.")
     elif user_choice == 6:
+        if len(expenses) > 0:
+            query = input("find the an expense: ").strip().lower()
+            if query:
+                results = find_expense(expenses,query)
+                if len(results) > 0:
+                    for expense in results:
+                       print(expense.describe())
+                else:
+                    print("No matches.")
+            else:
+                print("Empty search not allowed")
+            
+        
+    elif user_choice == 67:
         print("Byee..")
         break
