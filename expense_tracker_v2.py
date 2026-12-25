@@ -1,4 +1,4 @@
-
+#"Expense Tracker v3"
 from models import Expense
 from rich import print
 from rich.table import Table
