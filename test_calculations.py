@@ -1,5 +1,5 @@
 # test_calculations.py
-from calculations import sum_of_expenses, avg_of_expenses, find_biggest_expense, find_category_totals
+from calculations import sum_of_expenses, avg_of_expenses, find_biggest_expense, find_category_totals, find_expense
 from models import Expense
 SAMPLE = [
     Expense("food", 250.0, "lunch"),
@@ -29,3 +29,19 @@ def test_find_category_totals_same_category():
         
     ]
     assert find_category_totals(expenses) == {"food": 350.0}
+def test_find_expense():
+    expenses = [
+            Expense("food", 250.0, "lunch"),
+            Expense("food", 100.0, "snacks")
+            
+        ]
+    assert  find_expense(expenses, "cks") == [expenses[1]]
+    
+def test_find_expense_case_insensitive():
+    expenses = [Expense("travel", 800.0, "Cab to airport")]
+    assert find_expense(expenses, "CAB") == [expenses[0]]
+
+
+def test_find_expense_no_match():
+    expenses = [Expense("food", 250.0, "lunch")]
+    assert find_expense(expenses, "xyz") == []
