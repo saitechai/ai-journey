@@ -1,0 +1,11 @@
+# Python temporary files
+__pycache__/
+.pytest_cache/
+
+# Mac system files
+.DS_Store
+
+# Personal data, never upload
+expenses.json
+contacts.json
+diary.txt
