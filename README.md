@@ -27,8 +27,18 @@ Python · OOP (classes) · JSON · Regex · pytest · Git · rich
 
 ## Run the tests
 ```
-python3 -m pip install pytest rich
+## Setup
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Run the tests
+```
 python3 -m pytest
+```
+
 ```
 
 ## What I learned
