@@ -9,3 +9,6 @@ __pycache__/
 expenses.json
 contacts.json
 diary.txt
+.venv/
+.venv/
+.venv/
