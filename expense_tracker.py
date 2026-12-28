@@ -3,8 +3,8 @@ from models import Expense
 from rich import print
 from rich.table import Table
 from pathlib import Path
-from helpers import get_number_in_range, get_amount, get_category, load_expenses,save_expenses, find_expense
-from calculations import sum_of_expenses, avg_of_expenses, find_biggest_expense, find_category_totals
+from helpers import get_number_in_range, get_amount, get_category, load_expenses,save_expenses
+from calculations import sum_of_expenses, avg_of_expenses, find_biggest_expense, find_category_totals,find_expense
 data_file = Path(__file__).parent / "expenses.json"
 expenses = load_expenses(data_file)
 categories = ("food", "travel", "bills", "other")
@@ -85,11 +85,11 @@ while True:
                     for expense in results:
                        print(expense.describe())
                 else:
-                    print("No matches.")
+                    print("No expenses match.")
             else:
                 print("Empty search not allowed")
             
         
-    elif user_choice == 67:
+    elif user_choice == 7:
         print("Byee..")
         break
